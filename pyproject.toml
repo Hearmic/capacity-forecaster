@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capacity-forecaster"
+version = "0.1.0"
+description = "Forecast when server capacity runs out and when to order hardware, given long procurement lead times."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Grigoriy Adamenko" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+interactive = ["plotly>=5.0"]
+dev = ["pytest>=7", "ruff>=0.4", "tabulate>=0.9"]
+
+[project.scripts]
+capacity-forecast = "capacity_forecaster.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
